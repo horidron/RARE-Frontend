@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R.A.R.E — Sign up</title>
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body class="page-auth">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <a class="brand-block" href="index.html">
+            <span class="brand-mark">R.A.R.E</span>
+            <span class="brand-expand">Resource Allocation and Reservation Engine</span>
+        </a>
+    </header>
+    <main id="main">
+        <form id="signup-form" class="auth-form">
+            <h1>Create an account</h1>
+            <p class="hint">Register as a member, then sign in to request resources.</p>
+            <p id="signup-message" class="message" role="status" hidden></p>
+            <label for="name">Full name</label>
+            <input type="text" name="name" id="name" required maxlength="120" autocomplete="name">
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" required maxlength="180" autocomplete="email">
+            <label for="password">Password</label>
+            <input type="password" name="password" id="password" required minlength="8" maxlength="72" autocomplete="new-password">
+            <label for="rePassword">Re-enter password</label>
+            <input type="password" name="re-password" id="rePassword" required minlength="8" maxlength="72" autocomplete="new-password">
+            <label for="phoneNumber">Phone number</label>
+            <input type="tel" name="phoneNumber" id="phoneNumber" required minlength="10" maxlength="15" autocomplete="tel">
+            <input type="submit" value="Sign up">
+            <p class="switch"><a href="index.html">Already a member? Sign in</a></p>
+        </form>
+    </main>
+    <footer class="site-footer">
+        <p>Member registration only. Administrator accounts are issued separately.</p>
+    </footer>
+    <script src="js/api.js"></script>
+    <script src="js/signup.js"></script>
+</body>
+</html>

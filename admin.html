@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R.A.R.E — Admin</title>
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body class="page-dashboard">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <a class="brand-block" href="admin.html">
+            <span class="brand-mark">R.A.R.E</span>
+            <span class="brand-expand">Resource Allocation and Reservation Engine</span>
+        </a>
+        <div class="header-meta">
+            <p id="who" class="who"></p>
+            <button id="logout" class="ghost" type="button">Log out</button>
+        </div>
+    </header>
+    <main id="main">
+        <div class="page-intro">
+            <h1>Admin dashboard</h1>
+            <p>Add resources, watch availability, and decide lending requests.</p>
+        </div>
+        <p id="page-message" class="message" role="status" hidden></p>
+
+        <section class="overview" aria-labelledby="overview-heading">
+            <h2 id="overview-heading">Overview</h2>
+            <div class="stats" id="stats"></div>
+        </section>
+
+        <section class="section section-create" aria-labelledby="create-heading">
+            <div class="section-head">
+                <h2 id="create-heading">Add a resource</h2>
+                <p class="section-note">New stock is available for requests as soon as you create it.</p>
+            </div>
+            <form id="resource-form" class="stack-form resource-form">
+                <div class="field field-name">
+                    <label for="name">Resource name</label>
+                    <input id="name" required maxlength="120" autocomplete="off">
+                </div>
+                <div class="field field-quantity">
+                    <label for="quantity">Quantity</label>
+                    <input id="quantity" type="number" min="1" value="1" required>
+                </div>
+                <div class="field field-description">
+                    <label for="description">Description</label>
+                    <textarea id="description" maxlength="500" rows="3"></textarea>
+                </div>
+                <input type="submit" value="Create resource">
+            </form>
+        </section>
+
+        <section class="section section-resources" aria-labelledby="resources-heading">
+            <div class="section-head">
+                <h2 id="resources-heading">Resources</h2>
+                <p class="section-note">Total quantity stays fixed. Available quantity changes when loans are approved or returned.</p>
+            </div>
+            <div id="resources"></div>
+        </section>
+
+        <section class="section section-pending" aria-labelledby="pending-heading">
+            <div class="section-head">
+                <h2 id="pending-heading">Pending requests</h2>
+                <p class="section-note">Approving reduces available quantity. Rejecting leaves stock unchanged.</p>
+            </div>
+            <div id="pending"></div>
+        </section>
+
+        <section class="section section-recent" aria-labelledby="recent-heading">
+            <div class="section-head">
+                <h2 id="recent-heading">Recent requests</h2>
+                <p class="section-note">The ten most recent requests, including decisions already made.</p>
+            </div>
+            <div id="recent"></div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <p>R.A.R.E · Administrator view</p>
+    </footer>
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

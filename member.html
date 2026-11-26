@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R.A.R.E — Member</title>
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body class="page-dashboard">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <a class="brand-block" href="member.html">
+            <span class="brand-mark">R.A.R.E</span>
+            <span class="brand-expand">Resource Allocation and Reservation Engine</span>
+        </a>
+        <div class="header-meta">
+            <p id="who" class="who"></p>
+            <button id="logout" class="ghost" type="button">Log out</button>
+        </div>
+    </header>
+    <main id="main">
+        <div class="page-intro">
+            <h1>Member dashboard</h1>
+            <p>See what is available, request a loan, and return items you have been approved for.</p>
+        </div>
+        <p id="page-message" class="message" role="status" hidden></p>
+
+        <section class="section section-resources" aria-labelledby="resources-heading">
+            <div class="section-head">
+                <h2 id="resources-heading">Available resources</h2>
+                <p class="section-note">Request only what is currently available. A request does not hold stock until an administrator approves it.</p>
+            </div>
+            <div id="resources"></div>
+        </section>
+
+        <section class="section section-pending" aria-labelledby="requests-heading">
+            <div class="section-head">
+                <h2 id="requests-heading">My requests</h2>
+                <p class="section-note">Every request you have submitted, and where it stands.</p>
+            </div>
+            <div id="requests"></div>
+        </section>
+
+        <section class="section section-loans" aria-labelledby="loans-heading">
+            <div class="section-head">
+                <h2 id="loans-heading">Outstanding loans</h2>
+                <p class="section-note">Approved items still with you. Return them here when you are finished.</p>
+            </div>
+            <div id="outstanding"></div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <p>R.A.R.E · Member view</p>
+    </footer>
+    <script src="js/api.js"></script>
+    <script src="js/member.js"></script>
+</body>
+</html>
